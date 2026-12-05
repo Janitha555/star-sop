@@ -1,0 +1,1470 @@
+html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Garments | Hang Tag Inspection SOP (SGG/INS/SOP/011/ENG)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Sinhala', 'sans-serif'],
+                    },
+                    colors: {
+                        star: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                            950: '#060b19',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 12s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.8);
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Card Glow */
+        .step-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Decision Flow Line Animation */
+        @keyframes dashFlow {
+            to {
+                stroke-dashoffset: -24;
+            }
+        }
+        .flow-line {
+            stroke-dasharray: 6, 6;
+            animation: dashFlow 1s linear infinite;
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white !important; color: black !important; }
+            .no-print { display: none !important; }
+            .glass-card { background: white !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-star-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300 overflow-x-hidden selection:bg-blue-500 selection:text-white">
+
+    <!-- Ambient Animated Background Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none no-print">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-500/20 dark:bg-blue-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute top-[20%] right-[-5%] w-96 h-96 bg-indigo-500/20 dark:bg-indigo-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-10%] left-[25%] w-96 h-96 bg-amber-500/15 dark:bg-amber-500/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+        <canvas id="particleCanvas" class="absolute inset-0 w-full h-full opacity-40"></canvas>
+    </div>
+
+    <!-- Top Sticky Navigation Bar -->
+    <nav class="sticky top-0 z-40 glass-card border-b border-slate-200/60 dark:border-slate-800/80 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-blue-500/30">
+                        <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold tracking-tight text-base sm:text-lg text-slate-900 dark:text-white">STAR GARMENTS</span>
+                            <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">A Komar Company</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">SGG/INS/SOP/011/ENG • V02</p>
+                    </div>
+                </div>
+
+                <!-- Right Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Language Toggle -->
+                    <button id="langToggle" onclick="toggleLanguage()" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-500/25 transition-all active:scale-95">
+                        <i data-lucide="languages" class="w-4 h-4"></i>
+                        <span id="langLabel">සිංහලෙන් බලන්න</span>
+                    </button>
+
+                    <!-- Simulator Drawer Trigger -->
+                    <button onclick="openSimulatorModal()" class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-sm font-semibold transition-all">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                        <span data-i18n="simBtn">QA Simulator</span>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2.5 rounded-xl glass-card hover:bg-slate-200/50 dark:hover:bg-slate-800/80 transition-colors">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+                    </button>
+
+                    <!-- Print Button -->
+                    <button onclick="window.print()" aria-label="Print SOP" class="hidden sm:flex p-2.5 rounded-xl glass-card hover:bg-slate-200/50 dark:hover:bg-slate-800/80 transition-colors" title="Print / Save PDF">
+                        <i data-lucide="printer" class="w-4 h-4 text-slate-600 dark:text-slate-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- HERO & DOCUMENT CONTROL HEADER -->
+        <section class="relative rounded-3xl glass-card p-6 sm:p-10 overflow-hidden reveal active">
+            <div class="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-blue-500/15 to-transparent rounded-bl-full pointer-events-none"></div>
+            
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="space-y-4 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                        <span data-i18n="docType">Standard Operating Procedure</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        <span data-i18n="heroTitle">Hang Tag Inspection</span>
+                    </h1>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="heroSubtitle">
+                        Raw Material Quality Assurance Department • Star Garments (Pvt) Ltd — Complete standardized workflow from receiving, verification, sampling, inspection, approval, and final storage.
+                    </p>
+
+                    <!-- Quick Action Pills -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+                        <a href="#workflow-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all">
+                            <i data-lucide="git-branch" class="w-4 h-4"></i>
+                            <span data-i18n="exploreFlow">Explore 12-Step Workflow</span>
+                        </a>
+                        <button onclick="openSimulatorModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-card hover:border-emerald-500/50 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-all">
+                            <i data-lucide="play-circle" class="w-4 h-4 text-emerald-500"></i>
+                            <span data-i18n="launchSim">Interactive Decision Simulator</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Metadata Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-2 gap-3 sm:gap-4 lg:w-[440px] shrink-0">
+                    <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold" data-i18n="metaDocNo">Document No</span>
+                        <p class="font-mono font-bold text-sm sm:text-base text-blue-600 dark:text-blue-400 mt-1">SGG/INS/SOP/011/ENG</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold" data-i18n="metaIssued">Issued Date & Version</span>
+                        <p class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white mt-1">21-09-2026 <span class="text-xs px-2 py-0.5 rounded bg-blue-500/20 text-blue-500 ml-1">V02</span></p>
+                    </div>
+                    <div class="col-span-2 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold" data-i18n="metaOwner">Process Owner</span>
+                        <p class="font-semibold text-sm text-slate-900 dark:text-white mt-1" data-i18n="metaOwnerVal">Raw Material Quality Assurance Department</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sign-off / Authorization Bar -->
+            <div class="mt-8 pt-6 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/80">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/15 text-blue-500 flex items-center justify-center font-bold text-sm shrink-0">JM</div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold" data-i18n="prepBy">Prepared By</p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white">Janith Madhubhashana</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Junior Manager Quality Assurance</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/80">
+                    <div class="w-10 h-10 rounded-full bg-indigo-500/15 text-indigo-500 flex items-center justify-center font-bold text-sm shrink-0">SS</div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold" data-i18n="revBy">Reviewed By</p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white">Shanaka Silva</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Senior Manager Quality Assurance</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/80">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center font-bold text-sm shrink-0">GA</div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold" data-i18n="appBy">Approved By</p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white">Gamini Abeysinghe</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Senior General Manager Quality Assurance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCOPE, OBJECTIVE & AQL QUICK BENCHMARKS -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+            <!-- Scope Card -->
+            <div class="glass-card rounded-3xl p-6 step-card flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center mb-4">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="scopeTitle">Scope</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="scopeDesc">
+                        Applies to all hang tags received for inspection, covering the complete process from receiving, verification, sampling, detailed inspection, reporting, approval, and final storage.
+                    </p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                    <span>Coverage: End-to-End</span>
+                    <span class="font-mono text-blue-500">12 Process Gates</span>
+                </div>
+            </div>
+
+            <!-- Objective Card -->
+            <div class="glass-card rounded-3xl p-6 step-card flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="objTitle">Objective</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="objDesc">
+                        To ensure all hang tags are accurately verified, inspected for quality and correctness, properly documented, approved, and stored, thereby maintaining consistency, preventing errors, and ensuring compliance with company standards.
+                    </p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                    <span>Standard: Zero Defect Tolerance</span>
+                    <span class="font-mono text-indigo-500">ISO / Buyer Aligned</span>
+                </div>
+            </div>
+
+            <!-- AQL Acceptance Criteria Highlight Card -->
+            <div class="glass-card rounded-3xl p-6 step-card bg-gradient-to-br from-slate-900/5 to-blue-500/5 dark:from-blue-950/30 dark:to-slate-900/60 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold">General Level II</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3" data-i18n="aqlTitle">AQL Acceptance Criteria</h2>
+                    <div class="grid grid-cols-3 gap-2.5 text-center">
+                        <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25">
+                            <span class="block text-[11px] font-semibold uppercase text-rose-500" data-i18n="crit">Critical</span>
+                            <span class="text-xl font-extrabold text-rose-600 dark:text-rose-400">0</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                            <span class="block text-[11px] font-semibold uppercase text-amber-500" data-i18n="maj">Major</span>
+                            <span class="text-xl font-extrabold text-amber-600 dark:text-amber-400">0.65</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+                            <span class="block text-[11px] font-semibold uppercase text-emerald-500" data-i18n="min">Minor</span>
+                            <span class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">1.0</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-4" data-i18n="aqlNote">
+                    Ref: AQL Chart [SGG/INS/RCD/038/ENG] • Step 07 & Step 08
+                </p>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE ABBREVIATIONS GLOSSARY -->
+        <section class="glass-card rounded-3xl p-6 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-blue-500"></i>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="abbrTitle">Standard Abbreviations Glossary</h2>
+                </div>
+                <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="abbrHint">Tap any pill to highlight its meaning</span>
+            </div>
+            <div id="abbrContainer" class="flex flex-wrap gap-2.5">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- WORKFLOW CONTROLS: SEARCH, ROLE FILTER & PROGRESS -->
+        <section id="workflow-section" class="space-y-6 scroll-mt-24">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 reveal">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm font-bold">12</span>
+                            <span data-i18n="flowHeading">Standard Operating Procedure Workflow</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="flowSub">
+                            Click any step card to inspect detailed instructions, required documentation codes, and interactive verification checklists.
+                        </p>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="relative w-full lg:w-80 no-print">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="searchInput" oninput="filterSteps()" placeholder="Search step, doc code, or keyword..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                    </div>
+                </div>
+
+                <!-- Role Filter Chips -->
+                <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center gap-2 no-print" id="roleFilters">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1" data-i18n="filterRole">Filter by Role:</span>
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Interactive Checklist Completion Progress -->
+                <div class="mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                    <div class="flex items-center gap-3 flex-1">
+                        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap" data-i18n="auditProgress">Audit Readiness Progress:</span>
+                        <div class="w-full max-w-xs h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="progressText" class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400">0%</span>
+                    </div>
+                    <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-rose-500 transition-colors self-start sm:self-auto" data-i18n="resetChecks">
+                        Reset Checkboxes
+                    </button>
+                </div>
+            </div>
+
+            <!-- 12 STEPS INTERACTIVE TIMELINE GRID -->
+            <div id="stepsContainer" class="relative space-y-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- CONFIDENTIALITY & FOOTER -->
+        <footer class="glass-card rounded-3xl p-6 sm:p-8 text-center sm:text-left reveal">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-200/70 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white">Star Garments (Pvt) Ltd — A Komar Company</h3>
+                        <p class="text-xs text-slate-500">Document No: SGG/INS/SOP/011/ENG • Version 02 • End of Process</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+                    <span>Page 01 - 02 Consolidated Digital Edition</span>
+                </div>
+            </div>
+            <p class="mt-4 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                <strong>CONFIDENTIALITY NOTICE:</strong> This document is the property of Star Garments (Pvt) Ltd and contains confidential information intended solely for authorized personnel. The recipient is responsible for maintaining the confidentiality and security of this document and ensuring that it is accessed, used, stored, and handled appropriately. Unauthorized access, disclosure, reproduction, distribution, or external use of this document, in whole or in part, is strictly prohibited without prior written authorization from the company.
+            </p>
+        </footer>
+    </main>
+
+    <!-- STEP DETAIL & CHECKLIST MODAL -->
+    <div id="stepModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-opacity">
+        <div class="glass-card bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-700 relative animate-float" style="animation: none;">
+            <button onclick="closeStepModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/20 hover:text-rose-500 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE QA DECISION SIMULATOR MODAL -->
+    <div id="simulatorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="glass-card bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto shadow-2xl border border-blue-500/30 relative">
+            <button onclick="closeSimulatorModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/20 hover:text-rose-500 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="simTitle">Hang Tag QA Decision Path Simulator</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="simDesc">Test real-world warehouse & QA scenarios to see the exact SOP path, stickers, and forms required.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Scenario Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Box vs PO Verification (Step 2)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setSimState('poMatch', true)" id="btnPoMatch" class="sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all">Matches PO</button>
+                        <button onclick="setSimState('poMatch', false)" id="btnPoDiff" class="sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all">Discrepancy</button>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Item Code Status (Step 4)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setSimState('itemType', 'new')" id="btnItemNew" class="sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all">New Item</button>
+                        <button onclick="setSimState('itemType', 'repeat')" id="btnItemRepeat" class="sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all">Repeat Item</button>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. AQL Inspection Result (Step 8)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setSimState('inspPass', true)" id="btnInspPass" class="sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all">Pass AQL</button>
+                        <button onclick="setSimState('inspPass', false)" id="btnInspFail" class="sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all">Fail AQL</button>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">4. If Failed: Merchandiser Decision (Step 9)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setSimState('merchApprove', true)" id="btnMerchYes" class="sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all">Approved</button>
+                        <button onclick="setSimState('merchApprove', false)" id="btnMerchNo" class="sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all">Not Approved</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulated Output Result -->
+            <div id="simOutput" class="p-5 rounded-2xl bg-gradient-to-br from-blue-600/10 to-indigo-600/10 border border-blue-500/30 space-y-3">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. STATE & TRANSLATIONS (ENGLISH & SINHALA)
+        // ==========================================
+        let currentLang = 'en';
+        let selectedRole = 'ALL';
+        let checkedItems = JSON.parse(localStorage.getItem('star_sop_checks') || '{}');
+
+        const i18n = {
+            en: {
+                docType: "Standard Operating Procedure",
+                heroTitle: "Hang Tag Inspection",
+                heroSubtitle: "Raw Material Quality Assurance Department • Star Garments (Pvt) Ltd — Complete standardized workflow from receiving, verification, sampling, inspection, approval, and final storage.",
+                exploreFlow: "Explore 12-Step Workflow",
+                launchSim: "Interactive Decision Simulator",
+                simBtn: "QA Simulator",
+                metaDocNo: "Document No",
+                metaIssued: "Issued Date & Version",
+                metaOwner: "Process Owner",
+                metaOwnerVal: "Raw Material Quality Assurance Department",
+                prepBy: "Prepared By",
+                revBy: "Reviewed By",
+                appBy: "Approved By",
+                scopeTitle: "Scope",
+                scopeDesc: "Applies to all hang tags received for inspection, covering the complete process from receiving, verification, sampling, detailed inspection, reporting, approval, and final storage.",
+                objTitle: "Objective",
+                objDesc: "To ensure all hang tags are accurately verified, inspected for quality and correctness, properly documented, approved, and stored, thereby maintaining consistency, preventing errors, and ensuring compliance with company standards.",
+                aqlTitle: "AQL Acceptance Criteria",
+                crit: "Critical",
+                maj: "Major",
+                min: "Minor",
+                aqlNote: "Ref: AQL Chart [SGG/INS/RCD/038/ENG] • Step 07 & Step 08",
+                abbrTitle: "Standard Abbreviations Glossary",
+                abbrHint: "Tap any pill to view full definition",
+                flowHeading: "Standard Operating Procedure Workflow",
+                flowSub: "Click any step card to inspect detailed instructions, required documentation codes, and interactive verification checklists.",
+                filterRole: "Filter by Role:",
+                auditProgress: "Audit Readiness Progress:",
+                resetChecks: "Reset Checkboxes",
+                simTitle: "Hang Tag QA Decision Path Simulator",
+                simDesc: "Test real-world warehouse & QA scenarios to see the exact SOP path, stickers, and forms required.",
+                docsLabel: "Documentation & References",
+                respLabel: "Responsibility",
+                checklistLabel: "Interactive Verification Checklist",
+                viewDetails: "Inspect Step & Checklist"
+            },
+            si: {
+                docType: "සම්මත මෙහෙයුම් ක්‍රියාපටිපාටිය (SOP)",
+                heroTitle: "Hang Tag පරීක්ෂා කිරීමේ ක්‍රියාවලිය",
+                heroSubtitle: "අමුද්‍රව්‍ය තත්ත්ව සහතික කිරීමේ දෙපාර්තමේන්තුව • Star Garments (Pvt) Ltd — භාරගැනීම, තහවුරු කිරීම, නියැදි ලබාගැනීම, පරීක්ෂා කිරීම, අනුමැතිය සහ ගබඩා කිරීම දක්වා සම්පූර්ණ ක්‍රියාවලිය.",
+                exploreFlow: "පියවර 12 ක්‍රියාවලිය බලන්න",
+                launchSim: "තීරණ සිමියුලේටරය (Simulator)",
+                simBtn: "QA සිමියුලේටරය",
+                metaDocNo: "ලේඛන අංකය",
+                metaIssued: "නිකුත් කළ දිනය සහ අනුවාදය",
+                metaOwner: "ක්‍රියාවලි හිමිකරු",
+                metaOwnerVal: "අමුද්‍රව්‍ය තත්ත්ව සහතික කිරීමේ දෙපාර්තමේන්තුව (RM QA)",
+                prepBy: "සකස් කළේ",
+                revBy: "සමාලෝචනය කළේ",
+                appBy: "අනුමත කළේ",
+                scopeTitle: "විෂය පථය (Scope)",
+                scopeDesc: "පරීක්ෂාව සඳහා ලැබෙන සියලුම Hang Tags සඳහා අදාළ වේ. භාරගැනීම, තහවුරු කිරීම, නියැදි තේරීම, සවිස්තරාත්මක පරීක්ෂාව, වාර්තා කිරීම, අනුමැතිය සහ අවසන් ගබඩා කිරීම දක්වා සම්පූර්ණ ක්‍රියාවලිය ආවරණය කරයි.",
+                objTitle: "අරමුණ (Objective)",
+                objDesc: "සියලුම Hang Tags නිවැරදිව තහවුරු කර, ගුණාත්මකභාවය පරීක්ෂා කර, නිසි ලෙස ලේඛනගත කර, අනුමත කර ගබඩා කිරීම තුළින් දෝෂ වළක්වා සමාගමේ ප්‍රමිතීන්ට අනුකූල වීම සහතික කිරීම.",
+                aqlTitle: "AQL පිළිගැනීමේ නිර්ණාය",
+                crit: "Critical",
+                maj: "Major",
+                min: "Minor",
+                aqlNote: "මූලාශ්‍රය: AQL Chart [SGG/INS/RCD/038/ENG] • පියවර 07 සහ 08",
+                abbrTitle: "කෙටි යෙදුම් ශබ්දකෝෂය (Abbreviations)",
+                abbrHint: "සම්පූර්ණ තේරුම බැලීමට ඕනෑම බොත්තමක් ඔබන්න",
+                flowHeading: "සම්මත මෙහෙයුම් ක්‍රියාවලි පියවර 12",
+                flowSub: "විස්තරාත්මක උපදෙස්, ලේඛන කේත සහ පරීක්ෂණ ලැයිස්තු (Checklists) බැලීමට ඕනෑම පියවරක් මත ක්ලික් කරන්න.",
+                filterRole: "වගකීම අනුව පෙරන්න:",
+                auditProgress: "පරීක්ෂණ සූදානම (Progress):",
+                resetChecks: "සලකුණු ඉවත් කරන්න",
+                simTitle: "Hang Tag තත්ත්ව තීරණ සිමියුලේටරය",
+                simDesc: "විවිධ තත්ත්වයන් යටතේ ගත යුතු SOP පියවර, ඇලවිය යුතු ස්ටිකර් සහ ලේඛන පරීක්ෂා කරන්න.",
+                docsLabel: "ලේඛන සහ යොමු (Documentation)",
+                respLabel: "වගකීම (Responsibility)",
+                checklistLabel: "පරීක්ෂණ සටහන් ලැයිස්තුව (Checklist)",
+                viewDetails: "විස්තර සහ Checklist බලන්න"
+            }
+        };
+
+        const abbreviations = [
+            { code: "PO", full: "Purchase Order", si: "මිලදී ගැනීමේ ඇණවුම" },
+            { code: "AQL", full: "Accepted Quality Level", si: "පිළිගත් තත්ත්ව මට්ටම" },
+            { code: "CWH", full: "Central Warehouse", si: "මධ්‍යම ගබඩාව" },
+            { code: "SOP", full: "Standard Operating Procedure", si: "සම්මත මෙහෙයුම් ක්‍රියාපටිපාටිය" },
+            { code: "GRN", full: "Goods Receipt Note", si: "භාණ්ඩ ලැබීමේ සටහන" },
+            { code: "RM", full: "Raw Material", si: "අමුද්‍රව්‍ය" },
+            { code: "QA", full: "Quality Assurance", si: "තත්ත්ව සහතික කිරීම" },
+            { code: "WI", full: "Working Instruction", si: "කාර්ය උපදෙස්" }
+        ];
+
+        // ==========================================
+        // 2. COMPLETE 12-STEP SOP DATA
+        // ==========================================
+        const sopSteps = [
+            {
+                no: 1,
+                zone: "COUNTING AREA",
+                badgeType: "normal",
+                titleEn: "Receiving Hang Tags from Counting Area",
+                titleSi: "ගණන් කිරීමේ අංශයෙන් Hang Tags භාරගැනීම",
+                descEn: [
+                    "The counted hang tags shall be received from the Counting Area.",
+                    "The CWH helper at the trims counting section shall record the following details on each box: Account Number, PO Number, Article Number, Quantity, and Counted Date.",
+                    "Note: For more details, refer to the Hang Tag Counting SOP."
+                ],
+                descSi: [
+                    "ගණන් කරන ලද Hang Tags ගණන් කිරීමේ අංශයෙන් (Counting Area) භාරගත යුතුය.",
+                    "Trims counting අංශයේ CWH Helper විසින් සෑම පෙට්ටියකම Account Number, PO Number, Article Number, Quantity (ප්‍රමාණය) සහ Counted Date (ගණන් කළ දිනය) සටහන් කළ යුතුය.",
+                    "සටහන: වැඩි විස්තර සඳහා Hang Tag Counting SOP වෙත යොමු වන්න."
+                ],
+                docs: ["Hang Tag Counting [SGG/CWH/SOP/016/ENG]"],
+                roles: ["CWH Helper", "Trims Inspector"],
+                checklistEn: [
+                    "Verify Account Number is clearly written on the box",
+                    "Confirm PO Number & Article Number are visible",
+                    "Check Quantity and Counted Date recorded by CWH Helper"
+                ],
+                checklistSi: [
+                    "පෙට්ටියේ Account Number පැහැදිලිව සටහන් කර ඇති බව තහවුරු කරන්න",
+                    "PO Number සහ Article Number නිවැරදිව සටහන් කර ඇත්දැයි බලන්න",
+                    "ප්‍රමාණය (Quantity) සහ ගණන් කළ දිනය සටහන් කර ඇත්දැයි පරීක්ෂා කරන්න"
+                ]
+            },
+            {
+                no: 2,
+                zone: "VERIFICATION",
+                badgeType: "decision",
+                branchTagEn: "Pass / Fail Gate",
+                branchTagSi: "තහවුරු කිරීමේ පියවර",
+                titleEn: "Verifying Received Details",
+                titleSi: "ලැබුණු තොරතුරු PO පත්‍රිකාව සමඟ තහවුරු කිරීම",
+                descEn: [
+                    "The Hang Tag details on the box shall be verified against the PO sheet retrieved from the system."
+                ],
+                descSi: [
+                    "පෙට්ටියේ සඳහන් Hang Tag තොරතුරු පද්ධතියෙන් (System) ලබාගත් PO පත්‍රිකාව සමඟ සසඳා තහවුරු කළ යුතුය."
+                ],
+                docs: ["PO Sheet [System]", "Inventory Control System [System]"],
+                roles: ["Trims Inspector"],
+                checklistEn: [
+                    "Retrieve accurate PO Sheet from Inventory Control System",
+                    "Cross-match box label details against PO Sheet specifications"
+                ],
+                checklistSi: [
+                    "පද්ධතියෙන් නිවැරදි PO පත්‍රිකාව ලබාගන්න",
+                    "පෙට්ටියේ සඳහන් තොරතුරු PO පත්‍රිකාව සමඟ සසඳන්න"
+                ]
+            },
+            {
+                no: 3,
+                zone: "DISCREPANCY",
+                badgeType: "alert",
+                branchTagEn: "If Fail / Discrepancy",
+                branchTagSi: "වෙනසක් ඇත්නම්",
+                titleEn: "Informing Discrepancies",
+                titleSi: "වෙනස්කම් (Discrepancies) වහාම දැනුම් දීම",
+                descEn: [
+                    "If any discrepancy is identified, the Trims Inspector shall immediately inform the CWH Helper at the trims counting section for resolution."
+                ],
+                descSi: [
+                    "කිසියම් වෙනසක් හෝ දෝෂයක් හඳුනාගතහොත්, Trims Inspector විසින් එය විසඳීම සඳහා වහාම Trims counting අංශයේ CWH Helper වෙත දැනුම් දිය යුතුය."
+                ],
+                docs: ["PO Sheet [System]", "E-mail [System]"],
+                roles: ["Trims Inspector", "CWH Helper"],
+                checklistEn: [
+                    "Document exact mismatch between box details and PO Sheet",
+                    "Immediately notify CWH Helper at trims counting section"
+                ],
+                checklistSi: [
+                    "හඳුනාගත් වෙනස නිවැරදිව සටහන් කරගන්න",
+                    "වහාම CWH Helper වෙත දැනුම් දී නිවැරදි කරගන්න"
+                ]
+            },
+            {
+                no: 4,
+                zone: "ITEM STATUS",
+                badgeType: "decision",
+                branchTagEn: "New vs Repeat Check",
+                branchTagSi: "නව / පැරණි අයිතම පරීක්ෂාව",
+                titleEn: "Checking Hang Tag Item Status",
+                titleSi: "Hang Tag අයිතමයේ තත්ත්වය (New / Repeat) පරීක්ෂා කිරීම",
+                descEn: [
+                    "The Trims Inspector shall determine whether the received hang tag is a new item or a repeat item by referring item code.",
+                    "The identification shall be done by entering the item code into the system."
+                ],
+                descSi: [
+                    "ලැබී ඇති Hang Tag එක නව අයිතමයක්ද (New item) නැතහොත් මීට පෙර පැමිණි අයිතමයක්ද (Repeat item) යන්න අයිතම කේතය (Item code) මගින් හඳුනාගත යුතුය.",
+                    "පද්ධතියට (System) Item code එක ඇතුළත් කිරීමෙන් මෙම හඳුනාගැනීම සිදු කළ යුතුය."
+                ],
+                docs: ["Inventory Control System [System]"],
+                roles: ["Trims Inspector"],
+                checklistEn: [
+                    "Enter Hang Tag Item Code into Inventory Control System",
+                    "Classify batch strictly as either NEW ITEM (Step 5) or REPEAT ITEM (Step 6)"
+                ],
+                checklistSi: [
+                    "පද්ධතියට Item Code එක ඇතුළත් කරන්න",
+                    "එය New Item (පියවර 5) ද නැතහොත් Repeat Item (පියවර 6) ද යන්න තීරණය කරන්න"
+                ]
+            },
+            {
+                no: 5,
+                zone: "HOLD / NEW ITEM",
+                badgeType: "hold",
+                branchTagEn: "New Item • HOLD Sticker",
+                branchTagSi: "නව අයිතමය • HOLD ස්ටිකරය",
+                titleEn: "Preparing and Approving Swatch",
+                titleSi: "Swatch වාර්තාව සකස් කිරීම සහ අනුමැතිය ලබාගැනීම",
+                descEn: [
+                    "If the hang tag item is identified as new, the Trims Inspector shall prepare a Swatch Report.",
+                    "The Swatch Report shall include: Account number, PO Number, Supplier details, Item description, Style details and Article Number.",
+                    "A sample hang tag shall be attached securely to the Swatch Report for reference.",
+                    "The completed Swatch Report shall be submitted to the Merchandiser for approval via email and by physical copy.",
+                    "Until formal approval is received, a Hold Sticker shall be placed on the hang tag boxes, and the boxes shall be kept in a designated hold area.",
+                    "The Merchandiser shall review the report and confirm all details, then provide formal approval to proceed."
+                ],
+                descSi: [
+                    "Hang Tag අයිතමය නව එකක් ලෙස හඳුනාගතහොත්, Trims Inspector විසින් Swatch Report එකක් සකස් කළ යුතුය.",
+                    "Swatch Report හි Account number, PO Number, Supplier විස්තර, Item description, Style විස්තර සහ Article Number අනිවාර්යයෙන් ඇතුළත් විය යුතුය.",
+                    "යොමුව සඳහා නියැදි Hang Tag එකක් Swatch Report එකට සුරක්ෂිතව ඇමිණිය යුතුය.",
+                    "සම්පූර්ණ කරන ලද Swatch Report එක ඊමේල් මගින් සහ භෞතික පිටපතක් (Physical copy) ලෙස අනුමැතිය සඳහා Merchandiser වෙත ඉදිරිපත් කළ යුතුය.",
+                    "නිල අනුමැතිය ලැබෙන තෙක් පෙට්ටි මත 'Hold Sticker' අලවා නියමිත Hold Area හි තැබිය යුතුය.",
+                    "Merchandiser විසින් වාර්තාව පරීක්ෂා කර විස්තර තහවුරු කිරීමෙන් පසු ඉදිරි පරීක්ෂණ සඳහා නිල අනුමැතිය ලබා දෙනු ඇත."
+                ],
+                docs: ["Swatch Report [SGG/INS/RCD/036/ENG]", "PO Sheet [System]", "Hold Sticker [Reference]", "E-mail [System]"],
+                roles: ["Trims Inspector", "Merchandiser"],
+                checklistEn: [
+                    "Complete Swatch Report [SGG/INS/RCD/036/ENG] with all 6 mandatory fields",
+                    "Attach sample hang tag securely to Swatch Report",
+                    "Send email & physical copy to Merchandiser",
+                    "Affix HOLD Sticker on boxes & move to Designated Hold Area until approved"
+                ],
+                checklistSi: [
+                    "අනිවාර්ය කරුණු 6 සමඟ Swatch Report [SGG/INS/RCD/036/ENG] සම්පූර්ණ කරන්න",
+                    "නියැදි Hang Tag එක වාර්තාවට සුරක්ෂිතව අමුණන්න",
+                    "ඊමේල් සහ භෞතික පිටපත Merchandiser වෙත යවන්න",
+                    "අනුමැතිය ලැබෙන තෙක් HOLD ස්ටිකරය අලවා Hold Area හි තබන්න"
+                ]
+            },
+            {
+                no: 6,
+                zone: "REPEAT ITEM",
+                badgeType: "normal",
+                branchTagEn: "Repeat Item Reference",
+                branchTagSi: "පැරණි අයිතම යොමුව",
+                titleEn: "Referencing Swatch for Repeat Items",
+                titleSi: "Repeat Items සඳහා පෙර අනුමත Swatch පරීක්ෂා කිරීම",
+                descEn: [
+                    "If the hang tag item is identified as a repeat item, the Trims Inspector shall locate the previously approved swatch from the Swatch File.",
+                    "If any differences are found, the Merchandiser shall be informed.",
+                    "The swatch shall be used as the reference standard during the inspection process."
+                ],
+                descSi: [
+                    "Hang Tag අයිතමය Repeat item එකක් ලෙස හඳුනාගතහොත්, Trims Inspector විසින් Swatch File එකෙන් පෙර අනුමත කරන ලද Swatch එක සොයාගත යුතුය.",
+                    "කිසියම් වෙනසක් දක්නට ලැබුණහොත් ඒ බව Merchandiser වෙත දැනුම් දිය යුතුය.",
+                    "පරීක්ෂා කිරීමේ ක්‍රියාවලියේදී එම Swatch එක යොමු ප්‍රමිතිය (Reference standard) ලෙස භාවිතා කළ යුතුය."
+                ],
+                docs: ["Swatch Report [SGG/INS/RCD/036/ENG]"],
+                roles: ["Trims Inspector", "Merchandiser"],
+                checklistEn: [
+                    "Locate previously approved Swatch from Swatch File",
+                    "Compare incoming hang tags against approved reference swatch",
+                    "Notify Merchandiser immediately if any visual/spec differences exist"
+                ],
+                checklistSi: [
+                    "Swatch File එකෙන් පෙර අනුමත කළ Swatch එක ලබාගන්න",
+                    "ලැබුණු Hang Tags අනුමත Swatch එක සමඟ සසඳන්න",
+                    "වෙනසක් ඇත්නම් වහාම Merchandiser දැනුවත් කරන්න"
+                ]
+            },
+            {
+                no: 7,
+                zone: "SAMPLING",
+                badgeType: "normal",
+                titleEn: "Selecting Samples for Inspection",
+                titleSi: "පරීක්ෂාව සඳහා නියැදි (Samples) තෝරාගැනීම",
+                descEn: [
+                    "The Trims Inspector shall select samples from the bulk received quantity for inspection.",
+                    "Sampling shall be carried out using the General Inspection Level 2 to determine the required sample size.",
+                    "The selected hang tag samples shall then proceed to the detailed inspection process."
+                ],
+                descSi: [
+                    "Trims Inspector විසින් පරීක්ෂාව සඳහා ලැබුණු මුළු තොගයෙන් නියැදි (Samples) තෝරාගත යුතුය.",
+                    "අවශ්‍ය නියැදි ප්‍රමාණය තීරණය කිරීම සඳහා General Inspection Level 2 භාවිතා කළ යුතුය.",
+                    "තෝරාගත් නියැදි සවිස්තරාත්මක පරීක්ෂණ ක්‍රියාවලියට යොමු කළ යුතුය."
+                ],
+                docs: ["AQL Chart [SGG/INS/RCD/038/ENG]"],
+                roles: ["Trims Inspector"],
+                checklistEn: [
+                    "Determine bulk lot quantity accurately",
+                    "Consult AQL Chart [SGG/INS/RCD/038/ENG] under General Inspection Level 2",
+                    "Draw random representative samples across boxes"
+                ],
+                checklistSi: [
+                    "මුළු තොග ප්‍රමාණය නිවැරදිව හඳුනාගන්න",
+                    "General Inspection Level 2 යටතේ AQL Chart [SGG/INS/RCD/038/ENG] අනුව නියැදි ප්‍රමාණය තීරණය කරන්න",
+                    "පෙට්ටි කිහිපයකින් අහඹු ලෙස නියැදි ලබාගන්න"
+                ]
+            },
+            {
+                no: 8,
+                zone: "INSPECTION",
+                badgeType: "decision",
+                branchTagEn: "AQL: Crit 0 | Maj 0.65 | Min 1.0",
+                branchTagSi: "AQL: Crit 0 | Maj 0.65 | Min 1.0",
+                titleEn: "Conducting Detailed Inspection",
+                titleSi: "සවිස්තරාත්මක තත්ත්ව පරීක්ෂාව සිදු කිරීම",
+                descEn: [
+                    "Conduct detailed inspection based on Control Plan - Trims Inspection.",
+                    "Inspection shall include: Verifying actual measurements against approved layout; Checking for printing defects; Confirming barcode numbers and sizes; Cross-checking with the approved Swatch Report.",
+                    "The pass or fail decision shall be made based on the AQL level: Critical: 0, Major: 0.65, and Minor: 1.0.",
+                    "Inspection data shall be recorded in the Control Plan, and the sample swatch shall be attached to the Control Plan. Note: Refer to Hang Tag/Sticker Inspection WI."
+                ],
+                descSi: [
+                    "Control Plan - Trims Inspection මත පදනම්ව සවිස්තරාත්මක පරීක්ෂාවක් සිදු කළ යුතුය.",
+                    "පරීක්ෂාවට ඇතුළත් වන කරුණු: අනුමත මිනුම් සමඟ සැබෑ මිනුම් පරීක්ෂා කිරීම, මුද්‍රණ දෝෂ පරීක්ෂාව, බාර්කෝඩ් (Barcode) අංක සහ ප්‍රමාණ තහවුරු කිරීම, අනුමත Swatch Report සමඟ සැසඳීම.",
+                    "සමත් හෝ අසමත් තීරණය AQL මට්ටම මත ගත යුතුය: Critical: 0, Major: 0.65, සහ Minor: 1.0.",
+                    "පරීක්ෂණ දත්ත Control Plan හි සටහන් කර Sample Swatch එක එයට ඇමිණිය යුතුය."
+                ],
+                docs: [
+                    "Approved Swatch Report [SGG/INS/RCD/036/ENG]",
+                    "Size Chart [External]",
+                    "PO Sheet [System]",
+                    "Control Plan - Trim Inspection (Decathlon) [SGG/INS/RCD/029/ENG]",
+                    "Control Plan - Trim Inspection [SGG/INS/RCD/033/ENG]",
+                    "Hang Tag/Sticker Inspection WI [SGG/INS/WI/003/SIN]",
+                    "AQL Chart [SGG/INS/RCD/038/ENG]"
+                ],
+                roles: ["Trims Inspector", "Trims Inspection In Charge"],
+                checklistEn: [
+                    "Verify physical measurements against approved layout & Size Chart",
+                    "Inspect print clarity, colors, and absence of printing defects",
+                    "Verify barcode numbers, scan readability, and dimensions",
+                    "Evaluate defects against AQL (Critical: 0, Major: 0.65, Minor: 1.0)",
+                    "Record inspection data & attach sample swatch to Control Plan"
+                ],
+                checklistSi: [
+                    "අනුමත මිනුම් සහ Size Chart සමඟ සැබෑ මිනුම් පරීක්ෂා කරන්න",
+                    "මුද්‍රණ දෝෂ සහ වර්ණ නිවැරදි බව තහවුරු කරන්න",
+                    "බාර්කෝඩ් (Barcode) අංක සහ ප්‍රමාණයන් පරීක්ෂා කරන්න",
+                    "AQL (Critical: 0, Major: 0.65, Minor: 1.0) අනුව සමත්/අසමත් බව තීරණය කරන්න",
+                    "දත්ත Control Plan හි සටහන් කර Sample Swatch එක අමුණන්න"
+                ]
+            },
+            {
+                no: 9,
+                zone: "FAILURE ESCALATION",
+                badgeType: "hold",
+                branchTagEn: "If Inspection Fails",
+                branchTagSi: "පරීක්ෂාව අසමත් වුවහොත්",
+                titleEn: "Failure Approval by Merchandiser",
+                titleSi: "අසමත් වූ තොග සඳහා Merchandiser අනුමැතිය විමසීම",
+                descEn: [
+                    "If the inspection fails, the Trims Inspector shall immediately inform the Merchandiser through the Trims Inspection In Charge.",
+                    "Boxes containing failed hang tags shall be marked with a 'Hold' sticker and kept on hold until the Merchandiser's decision is received.",
+                    "If the Merchandiser approves the failed lot as acceptable within customer requirements, hang tags shall be released for further processing (Step 12).",
+                    "If the Merchandiser does not approve, hang tags shall be sent for rework/re-checking or returned to the supplier (Step 10).",
+                    "Print the Merchandiser's decision email, attach it to the Control Plan, and record comments. Note: If re-checking is approved, damaged tags must be removed."
+                ],
+                descSi: [
+                    "පරීක්ෂාව අසමත් වුවහොත්, Trims Inspector විසින් Trims Inspection In Charge හරහා වහාම Merchandiser දැනුවත් කළ යුතුය.",
+                    "තීරණය ලැබෙන තෙක් අසමත් පෙට්ටි මත 'Hold' ස්ටිකරය අලවා රඳවා තැබිය යුතුය.",
+                    "පාරිභෝගික අවශ්‍යතා වලට යටත්ව Merchandiser අනුමැතිය ලබා දෙන්නේ නම්, ඉදිරි කටයුතු සඳහා නිදහස් කළ හැක (පියවර 12).",
+                    "අනුමත නොකරන්නේ නම් නැවත සැකසීමට (Rework) හෝ සැපයුම්කරු වෙත ආපසු යැවීමට කටයුතු කළ යුතුය (පියවර 10).",
+                    "Merchandiser ගේ තීරණ ඊමේල් පත මුද්‍රණය කර Control Plan වෙත අමුණා අදහස් සටහන් කළ යුතුය."
+                ],
+                docs: [
+                    "E-mail [System]",
+                    "Control Plan - Trims Inspection (Decathlon) [SGG/INS/RCD/029/ENG]",
+                    "Control Plan - Trim Inspection [SGG/INS/RCD/033/ENG]"
+                ],
+                roles: ["Trims Inspector", "RM QA Manager", "Merchandiser", "Trims Supplier", "Trims Inspection In Charge"],
+                checklistEn: [
+                    "Escalate failure immediately via Trims Inspection In Charge to Merchandiser",
+                    "Apply HOLD Sticker on all affected boxes",
+                    "Print & attach Merchandiser decision email to Control Plan",
+                    "Record Merchandiser comments and route to Step 12 (if approved) or Step 10 (if rejected)"
+                ],
+                checklistSi: [
+                    "Trims Inspection In Charge හරහා වහාම Merchandiser දැනුවත් කරන්න",
+                    "අදාළ පෙට්ටි මත HOLD ස්ටිකරය අලවන්න",
+                    "Merchandiser ගේ තීරණ ඊමේල් පත මුද්‍රණය කර Control Plan එකට අමුණන්න",
+                    "අනුමත නම් පියවර 12 වෙතද, නැතහොත් පියවර 10 වෙතද යොමු කරන්න"
+                ]
+            },
+            {
+                no: 10,
+                zone: "REJECT AREA",
+                badgeType: "alert",
+                branchTagEn: "Not Approved • REJECTED Sticker",
+                branchTagSi: "අනුමත නොවූ • REJECTED ස්ටිකරය",
+                titleEn: "Handling Rejected Hang Tags & Supplier Rework",
+                titleSi: "ප්‍රතික්ෂේපිත Hang Tags හැසිරවීම සහ සැපයුම්කරු වෙත යැවීම",
+                descEn: [
+                    "If the Merchandiser does not approve the failure, comments shall be recorded in the Control Plan.",
+                    "The rejected hang tags shall be repacked, the Hold sticker removed, and a Rejected sticker placed on the box including: Account Number, Reason for Rejection, Inspected Date, and Inspector Details.",
+                    "Rejected boxes shall be moved to and stored in the designated Reject Area.",
+                    "The Merchandiser shall inform the supplier to rework or replace the damaged hang tags and resend them for re-inspection. Note: Refer to Reject Trims Handling SOP."
+                ],
+                descSi: [
+                    "Merchandiser අනුමැතිය නොදෙන්නේ නම්, එම අදහස් Control Plan හි සටහන් කළ යුතුය.",
+                    "ප්‍රතික්ෂේපිත Hang Tags නැවත ඇසුරුම් කර, Hold ස්ටිකරය ඉවත් කර, Account Number, ප්‍රතික්ෂේප කිරීමට හේතුව, පරීක්ෂා කළ දිනය සහ පරීක්ෂකගේ විස්තර ඇතුළත් 'Rejected' ස්ටිකරයක් ඇලවිය යුතුය.",
+                    "එම පෙට්ටි නියමිත Reject Area වෙත ගෙන ගොස් ගබඩා කළ යුතුය.",
+                    "Merchandiser විසින් සැපයුම්කරු දැනුවත් කර නැවත සකස් කිරීමට හෝ ප්‍රතිස්ථාපනය කර නැවත පරීක්ෂාවට එවීමට කටයුතු කළ යුතුය."
+                ],
+                docs: [
+                    "Control Plan - Trim Inspection (Decathlon) [SGG/INS/RCD/029/ENG]",
+                    "Control Plan - Trim Inspection [SGG/INS/RCD/033/ENG]",
+                    "Rejected Sticker [Reference]",
+                    "E-mail [System]",
+                    "Reject Trims Handling [SGG/CWH/SOP/022/ENG]"
+                ],
+                roles: ["Trims Inspector", "CWH Helper", "Merchandiser", "Trims Supplier"],
+                checklistEn: [
+                    "Remove HOLD Sticker and affix completed REJECTED Sticker (Account No, Reason, Date, Inspector)",
+                    "Move boxes strictly to Designated Reject Area per SGG/CWH/SOP/022/ENG",
+                    "Confirm Merchandiser has notified supplier for rework/replacement"
+                ],
+                checklistSi: [
+                    "HOLD ස්ටිකරය ඉවත් කර සම්පූර්ණ කරන ලද REJECTED ස්ටිකරය අලවන්න",
+                    "SGG/CWH/SOP/022/ENG අනුව පෙට්ටි Reject Area වෙත යොමු කරන්න",
+                    "සැපයුම්කරු වෙත දැනුම් දී ඇති බව තහවුරු කරගන්න"
+                ]
+            },
+            {
+                no: 11,
+                zone: "RE-INSPECTION",
+                badgeType: "decision",
+                branchTagEn: "Pass → Step 12 | Fail → Step 9",
+                branchTagSi: "සමත් → 12 | අසමත් → 09",
+                titleEn: "Conducting Re-inspection",
+                titleSi: "නැවත පරීක්ෂා කිරීම (Re-inspection) සිදු කිරීම",
+                descEn: [
+                    "The reworked or replaced hang tags received from the supplier shall be re-inspected based on the Control Plan, following the same sampling and inspection method as Steps 7 and 8.",
+                    "Re-inspection results shall be recorded in the Control Plan.",
+                    "If the re-inspection passes, the hang tags shall proceed to Step 12.",
+                    "If the re-inspection fails, the Trims Inspector shall inform the Merchandiser and the process shall continue from Step 9."
+                ],
+                descSi: [
+                    "සැපයුම්කරු විසින් නැවත සකස් කර හෝ ප්‍රතිස්ථාපනය කර එවන ලද Hang Tags, පියවර 7 සහ 8 හි සඳහන් නියැදි සහ පරීක්ෂණ ක්‍රමවේදයට අනුව නැවත පරීක්ෂා කළ යුතුය.",
+                    "නැවත පරීක්ෂා කිරීමේ ප්‍රතිඵල Control Plan හි සටහන් කළ යුතුය.",
+                    "නැවත පරීක්ෂාව සමත් වුවහොත් පියවර 12 වෙත යොමු කළ යුතුය.",
+                    "නැවත පරීක්ෂාව අසමත් වුවහොත් Merchandiser දැනුවත් කර පියවර 9 සිට ක්‍රියාවලිය ඉදිරියට ගෙන යා යුතුය."
+                ],
+                docs: [
+                    "Control Plan - Trim Inspection (Decathlon) [SGG/INS/RCD/029/ENG]",
+                    "Control Plan - Trim Inspection [SGG/INS/RCD/033/ENG]",
+                    "Hang Tag Inspection WI [SGG/INS/WI/003/SIN]"
+                ],
+                roles: ["Trims Inspector", "Merchandiser"],
+                checklistEn: [
+                    "Apply full General Inspection Level 2 sampling & AQL check (Steps 7 & 8)",
+                    "Record re-inspection results in Control Plan",
+                    "Route passed goods to Step 12; escalate failures back to Step 9"
+                ],
+                checklistSi: [
+                    "පියවර 7 සහ 8 අනුව නියැදි ගෙන සම්පූර්ණ පරීක්ෂාව සිදු කරන්න",
+                    "ප්‍රතිඵල Control Plan හි සටහන් කරන්න",
+                    "සමත් නම් පියවර 12 වෙතද, අසමත් නම් පියවර 9 වෙතද යොමු කරන්න"
+                ]
+            },
+            {
+                no: 12,
+                zone: "STORES / RELEASE",
+                badgeType: "pass",
+                branchTagEn: "Final Release • INSPECTED Sticker",
+                branchTagSi: "අවසන් නිදහස් කිරීම • INSPECTED ස්ටිකරය",
+                titleEn: "Handling and Storing Accepted Hang Tags",
+                titleSi: "අනුමත Hang Tags ඇසුරුම් කිරීම සහ ගබඩා කිරීම",
+                descEn: [
+                    "If the inspection or re-inspection passes, or the Merchandiser approves the failure, the Trims Inspector shall repack the boxes properly.",
+                    "An 'Inspected' sticker shall be placed on each box, indicating that the items have passed inspection.",
+                    "The approved hang tag boxes shall then be sent to the Stores for storage or further processing. Note: Refer to Hang tags-GRN & Storage Process SOP."
+                ],
+                descSi: [
+                    "පරීක්ෂාව හෝ නැවත පරීක්ෂාව සමත් වුවහොත්, හෝ Merchandiser අනුමැතිය ලබා දුන්නොත්, Trims Inspector විසින් පෙට්ටි නිසි ලෙස නැවත ඇසුරුම් කළ යුතුය.",
+                    "අයිතම පරීක්ෂාවෙන් සමත් වූ බව හැඟවීමට සෑම පෙට්ටියකම 'Inspected' ස්ටිකරයක් ඇලවිය යුතුය.",
+                    "අනුමත Hang Tag පෙට්ටි ගබඩා කිරීම හෝ ඉදිරි නිෂ්පාදන කටයුතු සඳහා Stores වෙත යැවිය යුතුය."
+                ],
+                docs: [
+                    "Inspected Sticker [Reference]",
+                    "Hand tags-GRN & Storage Process [SGG/CWH/SOP/023/ENG]"
+                ],
+                roles: ["Trims Inspector", "CWH Helpers"],
+                checklistEn: [
+                    "Repack approved hang tag boxes securely",
+                    "Affix official INSPECTED Sticker on every approved box",
+                    "Transfer boxes to Stores per Hand tags-GRN & Storage Process [SGG/CWH/SOP/023/ENG]"
+                ],
+                checklistSi: [
+                    "අනුමත Hang Tag පෙට්ටි නිසි ලෙස නැවත ඇසුරුම් කරන්න",
+                    "සෑම පෙට්ටියකම INSPECTED ස්ටිකරය අලවන්න",
+                    "SGG/CWH/SOP/023/ENG අනුව පෙට්ටි Stores වෙත භාර දෙන්න"
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. RENDER FUNCTIONS
+        // ==========================================
+        function renderAbbreviations() {
+            const container = document.getElementById('abbrContainer');
+            container.innerHTML = abbreviations.map(item => `
+                <button onclick="showToast('${item.code}: ${item.full} (${item.si})')" 
+                    class="group flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-800 transition-all text-xs">
+                    <span class="font-mono font-extrabold text-blue-600 dark:text-blue-400 group-hover:text-white">${item.code}</span>
+                    <span class="text-slate-600 dark:text-slate-300 group-hover:text-blue-100">${currentLang === 'en' ? item.full : item.si}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderRoleFilters() {
+            const roles = [
+                'ALL',
+                'Trims Inspector',
+                'CWH Helper',
+                'Merchandiser',
+                'Trims Inspection In Charge',
+                'RM QA Manager',
+                'Trims Supplier'
+            ];
+            const container = document.getElementById('roleFilters');
+            const labelHtml = `<span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">${i18n[currentLang].filterRole}</span>`;
+            
+            const buttonsHtml = roles.map(role => {
+                const isActive = selectedRole === role;
+                const activeClass = isActive 
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/25' 
+                    : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-blue-500/40';
+                return `<button onclick="setRoleFilter('${role}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${activeClass}">${role === 'ALL' ? (currentLang === 'en' ? 'All Roles (12)' : 'සියලුම අංශ (12)') : role}</button>`;
+            }).join('');
+
+            container.innerHTML = labelHtml + buttonsHtml;
+        }
+
+        function getBadgeStyle(type) {
+            switch(type) {
+                case 'hold': return 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+                case 'alert': return 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30';
+                case 'pass': return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
+                case 'decision': return 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30';
+                default: return 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30';
+            }
+        }
+
+        function renderSteps() {
+            const container = document.getElementById('stepsContainer');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = sopSteps.filter(step => {
+                const matchesRole = selectedRole === 'ALL' || step.roles.some(r => r.toLowerCase().includes(selectedRole.toLowerCase()));
+                const searchableText = [
+                    step.no.toString(),
+                    step.zone,
+                    step.titleEn,
+                    step.titleSi,
+                    ...step.descEn,
+                    ...step.descSi,
+                    ...step.docs,
+                    ...step.roles
+                ].join(' ').toLowerCase();
+                const matchesQuery = !query || searchableText.includes(query);
+                return matchesRole && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card rounded-3xl p-12 text-center space-y-3">
+                        <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto"></i>
+                        <p class="font-bold text-slate-700 dark:text-slate-200">No matching SOP steps found</p>
+                        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">Reset Filters</button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = filtered.map((step, index) => {
+                const title = currentLang === 'en' ? step.titleEn : step.titleSi;
+                const descList = currentLang === 'en' ? step.descEn : step.descSi;
+                const branchTag = currentLang === 'en' ? step.branchTagEn : step.branchTagSi;
+                const stepChecks = currentLang === 'en' ? step.checklistEn : step.checklistSi;
+                const completedCount = stepChecks.filter((_, i) => checkedItems[`${step.no}-${i}`]).length;
+
+                return `
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 step-card reveal active relative overflow-hidden">
+                        <!-- Top Row: Step Number, Zone & Branch Tag -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold text-base flex items-center justify-center shadow-md shadow-blue-600/25 shrink-0">
+                                    ${String(step.no).padStart(2, '0')}
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">${step.zone}</span>
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">${title}</h3>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                ${branchTag ? `<span class="px-3 py-1 rounded-full text-xs font-semibold border ${getBadgeStyle(step.badgeType)}">${branchTag}</span>` : ''}
+                                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                    ${completedCount}/${stepChecks.length} ✓
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Process Description Bullets -->
+                        <div class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed pl-0 sm:pl-14">
+                            ${descList.map((line, idx) => `
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                    <p>${line}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Bottom Metadata Bar: Docs, Responsibility & Action Button -->
+                        <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 pl-0 sm:pl-14 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="space-y-2">
+                                <!-- Documentation Pills -->
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1">
+                                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Docs:
+                                    </span>
+                                    ${step.docs.map(doc => `
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 font-mono text-[11px]">
+                                            ${doc}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                                <!-- Responsibility Pills -->
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1">
+                                        <i data-lucide="users" class="w-3.5 h-3.5"></i> Resp:
+                                    </span>
+                                    ${step.roles.map(role => `
+                                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 text-xs font-medium">
+                                            ${role}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <button onclick="openStepModal(${step.no})" class="no-print self-start lg:self-end inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600/10 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white font-semibold text-xs transition-all shrink-0">
+                                <i data-lucide="check-square" class="w-4 h-4"></i>
+                                <span>${i18n[currentLang].viewDetails}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+            updateProgress();
+        }
+
+        // ==========================================
+        // 4. MODAL & CHECKLIST INTERACTIONS
+        // ==========================================
+        function openStepModal(stepNo) {
+            const step = sopSteps.find(s => s.no === stepNo);
+            if (!step) return;
+
+            const title = currentLang === 'en' ? step.titleEn : step.titleSi;
+            const descList = currentLang === 'en' ? step.descEn : step.descSi;
+            const checklist = currentLang === 'en' ? step.checklistEn : step.checklistSi;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3 pr-8">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0">
+                            ${String(step.no).padStart(2, '0')}
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono font-bold uppercase text-blue-500">${step.zone}</span>
+                            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">${title}</h3>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 space-y-2 text-sm text-slate-700 dark:text-slate-200">
+                        ${descList.map((d, i) => `<p><strong>${i + 1}.</strong> ${d}</p>`).join('')}
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">${i18n[currentLang].checklistLabel}</h4>
+                        <div class="space-y-2">
+                            ${checklist.map((item, idx) => {
+                                const key = `${step.no}-${idx}`;
+                                const isChecked = !!checkedItems[key];
+                                return `
+                                    <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-500/50 transition-all">
+                                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${key}', ${step.no})" class="mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+                                        <span class="text-sm ${isChecked ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${item}</span>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-3.5 rounded-2xl bg-blue-500/5 border border-blue-500/20">
+                            <span class="text-[11px] font-bold uppercase text-blue-500 block mb-1.5">${i18n[currentLang].docsLabel}</span>
+                            <ul class="text-xs font-mono space-y-1 text-slate-700 dark:text-slate-300">
+                                ${step.docs.map(d => `<li>• ${d}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-indigo-500/5 border border-indigo-500/20">
+                            <span class="text-[11px] font-bold uppercase text-indigo-500 block mb-1.5">${i18n[currentLang].respLabel}</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${step.roles.map(r => `<span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-xs font-semibold">${r}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('stepModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeStepModal() {
+            const modal = document.getElementById('stepModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleCheck(key, stepNo) {
+            if (checkedItems[key]) {
+                delete checkedItems[key];
+            } else {
+                checkedItems[key] = true;
+            }
+            localStorage.setItem('star_sop_checks', JSON.stringify(checkedItems));
+            renderSteps();
+            openStepModal(stepNo);
+        }
+
+        function updateProgress() {
+            const totalChecks = sopSteps.reduce((acc, s) => acc + s.checklistEn.length, 0);
+            const completed = Object.keys(checkedItems).length;
+            const pct = totalChecks > 0 ? Math.round((completed / totalChecks) * 100) : 0;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressText').textContent = `${pct}% (${completed}/${totalChecks})`;
+        }
+
+        function resetChecklist() {
+            checkedItems = {};
+            localStorage.removeItem('star_sop_checks');
+            renderSteps();
+            showToast(currentLang === 'en' ? 'Verification checklist reset.' : 'පරීක්ෂණ ලැයිස්තුව නැවත සකසන ලදී.');
+        }
+
+        // ==========================================
+        // 5. INTERACTIVE QA SIMULATOR
+        // ==========================================
+        let simState = {
+            poMatch: true,
+            itemType: 'new',
+            inspPass: true,
+            merchApprove: true
+        };
+
+        function openSimulatorModal() {
+            const modal = document.getElementById('simulatorModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateSimulatorUI();
+        }
+
+        function closeSimulatorModal() {
+            const modal = document.getElementById('simulatorModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setSimState(key, val) {
+            simState[key] = val;
+            updateSimulatorUI();
+        }
+
+        function updateSimulatorUI() {
+            const activeBtn = 'bg-blue-600 text-white border-blue-600 shadow-sm';
+            const inactiveBtn = 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+
+            document.getElementById('btnPoMatch').className = `sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all ${simState.poMatch ? activeBtn : inactiveBtn}`;
+            document.getElementById('btnPoDiff').className = `sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all ${!simState.poMatch ? 'bg-rose-600 text-white border-rose-600' : inactiveBtn}`;
+
+            document.getElementById('btnItemNew').className = `sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all ${simState.itemType === 'new' ? activeBtn : inactiveBtn}`;
+            document.getElementById('btnItemRepeat').className = `sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all ${simState.itemType === 'repeat' ? activeBtn : inactiveBtn}`;
+
+            document.getElementById('btnInspPass').className = `sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all ${simState.inspPass ? 'bg-emerald-600 text-white border-emerald-600' : inactiveBtn}`;
+            document.getElementById('btnInspFail').className = `sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all ${!simState.inspPass ? 'bg-rose-600 text-white border-rose-600' : inactiveBtn}`;
+
+            document.getElementById('btnMerchYes').className = `sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all ${simState.merchApprove ? 'bg-emerald-600 text-white border-emerald-600' : inactiveBtn}`;
+            document.getElementById('btnMerchNo').className = `sim-btn py-2 px-3 rounded-xl text-xs font-bold border transition-all ${!simState.merchApprove ? 'bg-rose-600 text-white border-rose-600' : inactiveBtn}`;
+
+            // Build path narrative
+            let stepsPath = ['Step 01 (Receive from Counting Area)', 'Step 02 (Verify vs PO Sheet)'];
+            let sticker = 'INSPECTED Sticker (Green/Pass)';
+            let storage = 'Stores (SGG/CWH/SOP/023/ENG)';
+            let statusColor = 'text-emerald-500';
+
+            if (!simState.poMatch) {
+                stepsPath.push('Step 03 (STOP: Inform CWH Helper immediately to resolve PO discrepancy)');
+            }
+
+            if (simState.itemType === 'new') {
+                stepsPath.push('Step 04 → Step 05 (New Item: Prepare Swatch Report SGG/INS/RCD/036/ENG, place HOLD Sticker until Merchandiser approves)');
+            } else {
+                stepsPath.push('Step 04 → Step 06 (Repeat Item: Retrieve approved swatch from Swatch File)');
+            }
+
+            stepsPath.push('Step 07 (Sample via General Inspection Level 2) → Step 08 (Inspect via Control Plan & AQL 0 / 0.65 / 1.0)');
+
+            if (simState.inspPass) {
+                stepsPath.push('Step 12 (Inspection Passed: Repack, affix INSPECTED Sticker, send to Stores)');
+            } else {
+                stepsPath.push('Step 09 (Inspection Failed: Affix HOLD Sticker, escalate via In-Charge to Merchandiser)');
+                if (simState.merchApprove) {
+                    stepsPath.push('Step 09 Approved → Step 12 (Attach approval email to Control Plan, affix INSPECTED Sticker, send to Stores)');
+                } else {
+                    stepsPath.push('Step 10 (Not Approved: Remove Hold sticker, affix REJECTED Sticker, move to Reject Area SGG/CWH/SOP/022/ENG for Supplier Rework) → Step 11 (Re-inspect upon return)');
+                    sticker = 'REJECTED Sticker (Account No, Reason, Date, Inspector)';
+                    storage = 'Designated Reject Area (SGG/CWH/SOP/022/ENG)';
+                    statusColor = 'text-rose-500';
+                }
+            }
+
+            document.getElementById('simOutput').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-blue-500/20">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Required SOP Execution Route</span>
+                    <span class="text-xs font-mono font-bold ${statusColor}">Final Sticker: ${sticker}</span>
+                </div>
+                <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                    ${stepsPath.map((s, idx) => `<div class="flex items-start gap-2"><span class="font-mono font-bold text-blue-500">${idx+1}.</span><span>${s}</span></div>`).join('')}
+                </div>
+                <div class="pt-2 text-xs text-slate-500 dark:text-slate-400">
+                    <strong>Final Destination:</strong> ${storage}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 6. LANGUAGE, THEME & FILTER CONTROLS
+        // ==========================================
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'si' : 'en';
+            document.getElementById('langLabel').textContent = currentLang === 'en' ? 'සිංහලෙන් බලන්න' : 'View in English';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            renderAbbreviations();
+            renderRoleFilters();
+            renderSteps();
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function setRoleFilter(role) {
+            selectedRole = role;
+            renderRoleFilters();
+            renderSteps();
+        }
+
+        function filterSteps() {
+            renderSteps();
+        }
+
+        function resetFilters() {
+            selectedRole = 'ALL';
+            document.getElementById('searchInput').value = '';
+            renderRoleFilters();
+            renderSteps();
+        }
+
+        // Custom Toast Message Box (No alert())
+        function showToast(msg) {
+            const existing = document.getElementById('toastBox');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.id = 'toastBox';
+            toast.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-white/15 transition-all';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // ==========================================
+        // 7. AMBIENT PARTICLE CANVAS & SCROLL REVEAL
+        // ==========================================
+        function initParticles() {
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            particles = Array.from({ length: 35 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2 + 0.8,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = document.documentElement.classList.contains('dark') ? 'rgba(96, 165, 250, 0.35)' : 'rgba(37, 99, 235, 0.25)';
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // Close modals on backdrop click
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('stepModal')) closeStepModal();
+            if (e.target === document.getElementById('simulatorModal')) closeSimulatorModal();
+        });
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            renderAbbreviations();
+            renderRoleFilters();
+            renderSteps();
+            initParticles();
+            initScrollReveal();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
+```
